@@ -15,6 +15,9 @@ Welcome to the Pre-OSWE wiki!
 * BURP HEADER (Request) > `Origin: https://evil.com`
 * VICTIM HEADER (Response) > `Access-Control-Allow-Credential: true`
 * VICTIM HEADER (Response) > `Access-Control-Allow-Origin: https://evil.com` OR `Access-Control-Allow-Origin: null`
+* BURP HEADER (Request) > `Origin: Null` AND the Response `Access-Control-Allow-Origin: null`
+
+> We should check manually, do not just rely on the origin request header.
 
 ## Exploitation
 
