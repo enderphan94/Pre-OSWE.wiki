@@ -12,9 +12,9 @@ Welcome to the Pre-OSWE wiki!
 
 ## Prerequisites
 
-* BURP HEADER> `Origin: https://evil.com`
-* VICTIM HEADER> `Access-Control-Allow-Credential: true`
-* VICTIM HEADER> `Access-Control-Allow-Origin: https://evil.com` OR `Access-Control-Allow-Origin: null`
+* BURP HEADER (Request) > `Origin: https://evil.com`
+* VICTIM HEADER (Response) > `Access-Control-Allow-Credential: true`
+* VICTIM HEADER (Response) > `Access-Control-Allow-Origin: https://evil.com` OR `Access-Control-Allow-Origin: null`
 
 ## Exploitation
 
