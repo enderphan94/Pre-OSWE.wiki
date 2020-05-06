@@ -1,4 +1,4 @@
-Welcome to the Pre-OSWE wiki!
+Pre-OSWE wiki!
 
 * [Web Languages](https://github.com/enderphan94/Pre-OSWE/wiki/Web-Languages)
 
