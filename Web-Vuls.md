@@ -201,4 +201,25 @@ function reqListener() {
 
 # XSS
 
+## DOM-based XSS 
+
+ DOM-based XSS vulnerabilities usually arise when JavaScript takes data from an attacker-controllable source, such as the URL, and passes it to a sink that supports dynamic code execution, such as eval() or innerHTML. This enables attackers to execute malicious JavaScript, which typically allows them to hijack other users' accounts.
+
+To deliver a DOM-based XSS attack, you need to place data into a source so that it is propagated to a sink and causes execution of arbitrary JavaScript.
+
+The most common source for DOM XSS is the URL, which is typically accessed with the window.location object. An attacker can construct a link to send a victim to a vulnerable page with a payload in the query string and fragment portions of the URL. In certain circumstances, such as when targeting a 404 page or a website running PHP, the payload can also be placed in the path. 
+
+Note:
+
+* The document.write sink works with script elements, so you can use a simple payload, such as the one below:
+`document.write('... <script>alert(document.domain)</script> ...');`
+
+* The innerHTML sink doesn't accept script elements on any modern browser, nor will svg onload events fire. This means you will need to use alternative elements like img or iframe. Event handlers such as onload and onerror can be used in conjunction with these elements. For example:
+
+`element.innerHTML='... <img src=1 onerror=alert(document.domain)> ...' `
+
+## Refs
+
+https://portswigger.net/web-security/cross-site-scripting/dom-based
+
 # SQL-Injection
