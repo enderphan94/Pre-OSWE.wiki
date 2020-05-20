@@ -209,7 +209,7 @@ To deliver a DOM-based XSS attack, you need to place data into a source so that 
 
 The most common source for DOM XSS is the URL, which is typically accessed with the window.location object. An attacker can construct a link to send a victim to a vulnerable page with a payload in the query string and fragment portions of the URL. In certain circumstances, such as when targeting a 404 page or a website running PHP, the payload can also be placed in the path. 
 
-Note:
+Use-cases:
 
 * The document.write sink works with script elements, so you can use a simple payload, such as the one below:
 `document.write('... <script>alert(document.domain)</script> ...');`
@@ -218,6 +218,17 @@ Note:
 
 `element.innerHTML='... <img src=1 onerror=alert(document.domain)> ...' `
 
+*  If a JavaScript library such as jQuery is being used, look out for sinks that can alter DOM elements on the page. For instance, the attr() function in jQuery can change attributes on DOM elements. If data is read from a user-controlled source like the URL and then passed to the attr() function, then it may be possible to manipulate the value sent to cause XSS. For example, here we have some JavaScript that changes an anchor element's href attribute using data from the URL:
+  ```
+  $(function(){
+  $('#backLink').attr("href",(new URLSearchParams(window.location.search)).get('returnUrl'));
+  });
+  ```
+  You can exploit this by modifying the URL so that the location.search source contains a malicious JavaScript 
+  URL. After the page's JavaScript applies this malicious URL to the back link's href, clicking on the back 
+  link will execute it:
+
+  `?returnUrl=javascript:alert(document.domain)` 
 ## Refs
 
 https://portswigger.net/web-security/cross-site-scripting/dom-based
