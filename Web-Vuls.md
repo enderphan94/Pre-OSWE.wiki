@@ -227,14 +227,14 @@ Once you've found where the source is being read, you can use the JavaScript deb
 
 ### Use-cases
 
-* The document.write sink works with script elements, so you can use a simple payload, such as the one below:
+1. The document.write sink works with script elements, so you can use a simple payload, such as the one below:
 `document.write('... <script>alert(document.domain)</script> ...');`
 
-* The innerHTML sink doesn't accept script elements on any modern browser, nor will svg onload events fire. This means you will need to use alternative elements like img or iframe. Event handlers such as onload and onerror can be used in conjunction with these elements. For example:
+2. The innerHTML sink doesn't accept script elements on any modern browser, nor will svg onload events fire. This means you will need to use alternative elements like img or iframe. Event handlers such as onload and onerror can be used in conjunction with these elements. For example:
 
 `element.innerHTML='... <img src=1 onerror=alert(document.domain)> ...' `
 
-*  If a JavaScript library such as jQuery is being used, look out for sinks that can alter DOM elements on the page. For instance, the attr() function in jQuery can change attributes on DOM elements. If data is read from a user-controlled source like the URL and then passed to the attr() function, then it may be possible to manipulate the value sent to cause XSS. For example, here we have some JavaScript that changes an anchor element's href attribute using data from the URL:
+3. If a JavaScript library such as jQuery is being used, look out for sinks that can alter DOM elements on the page. For instance, the attr() function in jQuery can change attributes on DOM elements. If data is read from a user-controlled source like the URL and then passed to the attr() function, then it may be possible to manipulate the value sent to cause XSS. For example, here we have some JavaScript that changes an anchor element's href attribute using data from the URL:
   ```
   $(function(){
   $('#backLink').attr("href",(new URLSearchParams(window.location.search)).get('returnUrl'));
@@ -245,6 +245,11 @@ Once you've found where the source is being read, you can use the JavaScript deb
   link will execute it:
 
   `?returnUrl=javascript:alert(document.domain)` 
+
+4. If a framework like **AngularJS** is used, it may be possible to execute JavaScript without angle brackets or events. When a site uses the ng-app attribute on an HTML element, it will be processed by AngularJS. In this case, AngularJS will execute JavaScript inside double curly braces `{{$on.constructor('alert(1)')()}}` that can occur directly in HTML or inside attributes. 
+
+We should also learn how to debug to trigger the payload by glancing over [this video](https://www.youtube.com/watch?v=67Yc8_Bszlk)
+
 ## Refs
 
 https://portswigger.net/web-security/cross-site-scripting/dom-based
