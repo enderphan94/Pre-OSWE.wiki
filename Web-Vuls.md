@@ -227,14 +227,20 @@ Once you've found where the source is being read, you can use the JavaScript deb
 
 ### Use-cases
 
-1. The document.write sink works with script elements, so you can use a simple payload, such as the one below:
+**1. The document.write sink** 
+
+works with script elements, so you can use a simple payload, such as the one below:
 `document.write('... <script>alert(document.domain)</script> ...');`
 
-2. The innerHTML sink doesn't accept script elements on any modern browser, nor will svg onload events fire. This means you will need to use alternative elements like img or iframe. Event handlers such as onload and onerror can be used in conjunction with these elements. For example:
+**2. The innerHTML sink** 
+
+doesn't accept script elements on any modern browser, nor will svg onload events fire. This means you will need to use alternative elements like img or iframe. Event handlers such as onload and onerror can be used in conjunction with these elements. For example:
 
 `element.innerHTML='... <img src=1 onerror=alert(document.domain)> ...' `
 
-3. If a JavaScript library such as jQuery is being used, look out for sinks that can alter DOM elements on the page. For instance, the attr() function in jQuery can change attributes on DOM elements. If data is read from a user-controlled source like the URL and then passed to the attr() function, then it may be possible to manipulate the value sent to cause XSS. For example, here we have some JavaScript that changes an anchor element's href attribute using data from the URL:
+**3. If a JavaScript library such as jQuery is being used**
+
+look out for sinks that can alter DOM elements on the page. For instance, the attr() function in jQuery can change attributes on DOM elements. If data is read from a user-controlled source like the URL and then passed to the attr() function, then it may be possible to manipulate the value sent to cause XSS. For example, here we have some JavaScript that changes an anchor element's href attribute using data from the URL:
   ```
   $(function(){
   $('#backLink').attr("href",(new URLSearchParams(window.location.search)).get('returnUrl'));
@@ -246,10 +252,68 @@ Once you've found where the source is being read, you can use the JavaScript deb
 
   `?returnUrl=javascript:alert(document.domain)` 
 
-4. If a framework like **AngularJS** is used, it may be possible to execute JavaScript without angle brackets or events. When a site uses the ng-app attribute on an HTML element, it will be processed by AngularJS. In this case, AngularJS will execute JavaScript inside double curly braces `{{$on.constructor('alert(1)')()}}` that can occur directly in HTML or inside attributes. 
+**4. If a framework like AngularJS**
+
+is used, it may be possible to execute JavaScript without angle brackets or events. When a site uses the ng-app attribute on an HTML element, it will be processed by AngularJS. In this case, AngularJS will execute JavaScript inside double curly braces `{{$on.constructor('alert(1)')()}}` that can occur directly in HTML or inside attributes. 
 
 We should also learn how to debug to trigger the payload by glancing over [this video](https://www.youtube.com/watch?v=67Yc8_Bszlk)
 
+**5. DOM XSS combined with reflected and stored data**
+
+Some pure DOM-based vulnerabilities are self-contained within a single page. If a script reads some data from the URL and writes it to a dangerous sink, then the vulnerability is entirely client-side.
+
+However, sources aren't limited to data that is directly exposed by browsers - they can also originate from the website. For example, websites often reflect URL parameters in the HTML response from the server. This is commonly associated with normal XSS, but it can also lead to so-called reflected+DOM vulnerabilities.
+
+In a reflected+DOM vulnerability, the server processes data from the request, and echoes the data into the response. The reflected data might be placed into a JavaScript string literal, or a data item within the DOM, such as a form field. A script on the page then processes the reflected data in an unsafe way, ultimately writing it to a dangerous sink.
+
+`eval('var data = "reflected string"');`
+
+payload: `\"-alert(1)}//`
+
+As you have injected a backslash and the site isn't escaping them, when the JSON response attempts to escape the opening double-quotes character, it adds a second backslash. The resulting double-backslash causes the escaping to be effectively canceled out. This means that the double-quotes are processed unescaped, which closes the string that should contain the search term.
+
+An arithmetic operator (in this case the subtraction operator) is then used to separate the expressions before the alert() function is called. Finally, a closing curly bracket and two forward slashes close the JSON object early and comment out what would have been the rest of the object. As a result, the response is generated as follows:
+
+"{searchTerm:"\\"-alert(1)}//", "results"[]}" 
+
+**6. DOM XSS combined with stored data** 
+Websites may also store data on the server and reflect it elsewhere. In a stored+DOM vulnerability, the server receives data from one request, stores it, and then includes the data in a later response. A script within the later response contains a sink which then processes the data in an unsafe way.
+
+`element.innerHTML = comment.author`
+
+###The following are some of the main sinks that can lead to DOM-XSS vulnerabilities:
+```
+document.write()
+document.writeln()
+document.domain
+someDOMElement.innerHTML
+someDOMElement.outerHTML
+someDOMElement.insertAdjacentHTML
+someDOMElement.onevent
+```
+The following jQuery functions are also sinks that can lead to DOM-XSS vulnerabilities:
+```
+add()
+after()
+append()
+animate()
+insertAfter()
+insertBefore()
+before()
+html()
+prepend()
+replaceAll()
+replaceWith()
+wrap()
+wrapInner()
+wrapAll()
+has()
+constructor()
+init()
+index()
+jQuery.parseHTML()
+$.parseHTML()
+```
 ## Refs
 
 https://portswigger.net/web-security/cross-site-scripting/dom-based
