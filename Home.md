@@ -27,7 +27,7 @@ Tools for code-review:
  
 * [CLOC - counts blank lines, comment lines, and physical lines](https://github.com/AlDanial/cloc)
 
-# Tip for exam 
+# Tips for exam 
 
 **I've collected all the tips from other students who passed the exam, I apologize for not remembering their names**
 
