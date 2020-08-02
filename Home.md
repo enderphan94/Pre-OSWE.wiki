@@ -29,7 +29,7 @@ Tools for code-review:
 
 # Tips for exam 
 
-**I've collected all the tips from other students who passed the exam, I apologize for not remembering their names**
+**Note that these below-mentioned facts are not my comments, I've collected all the tips from other students who passed the exam in other study group (FB, Reddit,..), I apologize for not remembering their names**
 
 
 Yes, I did it! I just handed in my documentation.
