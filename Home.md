@@ -110,3 +110,5 @@ https://twitter.com/frycos/status/1285682730634805250
 7. When looking for a vulnerability, creating a list of files that you found interesting (contains vulnerable function, etc.), understanding how those files can be related & how user-controlled parameters reach a certain portion of code makes a big difference.
 
 Many thanks and hope what I shared helps! — with Keem Dreaming.
+
+The Web Application Hacker's Handbook is your friend. The negative part of AWAE course is that they did not include enough methodologies for vulnerability discovery, thus, I strongly recommend reading Chapter 21 from The Web Application Hacker's Handbook , and be comfortable debugging C#, Java, Php, and Javascript, using Burp Suite, dnSpy, JD-GUI, Visual Studio, and writing custom PoC in at least one language :)
