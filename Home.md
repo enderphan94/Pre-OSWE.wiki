@@ -7,7 +7,7 @@ Pre-OSWE wiki!
 
 # What to read
 Other resources:
-* [Secure PHP] (https://www.exploit-db.com/docs/49400)
+* [Secure PHP](https://www.exploit-db.com/docs/49400)
 * [Review-01](https://z-r0crypt.github.io/blog/2020/01/22/oswe/awae-preparation/)
 
 * [Review-02](https://github.com/wetw0rk/AWAE-PREP)
